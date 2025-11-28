@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fetch and Display Student Data</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        table {
+            border-collapse: collapse;
+            width: 60%;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: center;
+        }
+        #loading {
+            font-size: 18px;
+            color: blue;
+        }
+        #error {
+            font-size: 18px;
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Student Details</h2>
+    <div id="loading">Loading data...</div>
+    <div id="error"></div>
+
+    <table id="studentTable" style="display: none;">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>City</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody">
+        </tbody>
+    </table>
+
+    <script>
+        // Fetching data from dummy API
+        fetch("https://dummyjson.com/users")
+            .then(response => response.json())
+            .then(data => {
+                const students = data.users;
+
+                document.getElementById("loading").style.display = "none";
+                document.getElementById("studentTable").style.display = "table";
+
+                const tableBody = document.getElementById("tableBody");
+
+                students.forEach(student => {
+                    const row = `
+                        <tr>
+                            <td>${student.id}</td>
+                            <td>${student.firstName} ${student.lastName}</td>
+                            <td>${student.email}</td>
+                            <td>${student.address.city}</td>
+                        </tr>
+                    `;
+                    tableBody.innerHTML += row;
+                });
+            })
+            .catch(error => {
+                document.getElementById("loading").style.display = "none";
+                document.getElementById("error").innerText = "Error fetching data.";
+            });
+    </script>
+
+</body>
+</html>
